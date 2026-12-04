@@ -19,6 +19,15 @@
         "767c3a6a0c7f271d5c09fdb13f485a2539164bad",
         "bf6762d861e0d1f8a911716fdb6d824da6587de2"
       ]
+    },
+    {
+      "task": "FR012",
+      "at": "2026-12-04T11:21:32.444Z",
+      "route": "written",
+      "branch": "FR012-pig-latin-passthrough",
+      "commits": [
+        "53030101451e98685578f02fd4dce93b39e2cda9"
+      ]
     }
   ]
 }
