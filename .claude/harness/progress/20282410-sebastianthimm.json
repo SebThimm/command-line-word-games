@@ -1,0 +1,14 @@
+{
+  "student": "20282410-sebastianthimm",
+  "unlocks": [
+    {
+      "task": "FR006",
+      "at": "2026-12-04T09:56:28.533Z",
+      "route": "written",
+      "branch": "FR006-pig-latin",
+      "commits": [
+        "f28c9b7858d2214abd31ec749b8fa795acccc937"
+      ]
+    }
+  ]
+}
