@@ -64,6 +64,15 @@
       "commits": [
         "8360a489ec2571277a2fad3393f770afdfe87f8f"
       ]
+    },
+    {
+      "task": "FR008",
+      "at": "2026-12-04T15:08:42.164Z",
+      "route": "written",
+      "branch": "FR008-reject-invalid-move",
+      "commits": [
+        "27aa37603384c69243ea07a6d9d1dc0f5fadeb8e"
+      ]
     }
   ]
 }
