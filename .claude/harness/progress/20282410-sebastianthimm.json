@@ -55,6 +55,15 @@
       "commits": [
         "d4d8689acea3ab34b8f325c3fdcaf3a62d73ce4b"
       ]
+    },
+    {
+      "task": "FR005",
+      "at": "2026-12-04T14:43:35.489Z",
+      "route": "written",
+      "branch": "FR005-rock-paper-scissors",
+      "commits": [
+        "8360a489ec2571277a2fad3393f770afdfe87f8f"
+      ]
     }
   ]
 }

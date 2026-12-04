@@ -14,3 +14,55 @@
 // FR008 — Reject an invalid or missing move.
 // If no move is given, or it isn't one of rock, paper or scissors, print a
 // usage message instead of letting the program crash or silently guess.
+
+const moves = ['rock', 'paper', 'scissors'];
+const randomChoice = Math.floor(Math.random()*3);
+const computerMove = moves[randomChoice];
+
+const inputArray = process.argv.slice(2);
+const humanMove = inputArray[0].toLowerCase();
+
+let winner = '';
+let message = '';
+
+if (humanMove === computerMove) {
+    winner = 'none';
+} else {
+    switch (humanMove) {
+    case 'rock':
+        if (computerMove === 'scissors') {
+            winner = 'human';
+        } else {
+            winner = 'computer';
+        }
+        break;
+    case 'paper':
+        if (computerMove === 'rock') {
+            winner = 'human';
+        } else {
+            winner = 'computer';
+        }
+        break;
+    case 'scissors':
+        if (computerMove === 'paper') {
+            winner = 'human';
+        } else {
+            winner = 'computer';
+        }
+        break;
+    }
+}
+
+switch (winner) {
+    case 'human':
+        message = 'You win!';
+        break;
+    case 'computer':
+        message = 'You lose!';
+        break;
+    case 'none':
+        message = 'You drew!'
+        break;
+}
+
+console.log(`You chose ${humanMove}. Computer chose ${computerMove}. ${message}`);
