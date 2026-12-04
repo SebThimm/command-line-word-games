@@ -46,6 +46,15 @@
       "commits": [
         "98df94780e7eb9da07e9e1d5595f439166c4002f"
       ]
+    },
+    {
+      "task": "FR010",
+      "at": "2026-12-04T13:56:05.761Z",
+      "route": "written",
+      "branch": "FR010-reject-bad-shift",
+      "commits": [
+        "d4d8689acea3ab34b8f325c3fdcaf3a62d73ce4b"
+      ]
     }
   ]
 }
