@@ -23,9 +23,15 @@
 
 
 const inputArray = process.argv.slice(2);
+
+if (inputArray.length === 0) {
+    console.log('Usage: node pigLatin.js "<phrase to translate>"');
+    console.log('Example: node pigLatin.js "Pig Latin is hard to speak"');
+    process.exit(1);
+};
+
 const inputString = inputArray.join(' ')
 const words = inputString.split(' ');
-
 const vowels = ['a', 'e', 'i', 'o', 'u'];
 const wordsTranslated = [];
 
