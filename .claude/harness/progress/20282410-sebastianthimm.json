@@ -9,6 +9,16 @@
       "commits": [
         "f28c9b7858d2214abd31ec749b8fa795acccc937"
       ]
+    },
+    {
+      "task": "FR009",
+      "at": "2026-12-04T10:17:16.692Z",
+      "route": "written",
+      "branch": "FR009-missing-phrase",
+      "commits": [
+        "767c3a6a0c7f271d5c09fdb13f485a2539164bad",
+        "bf6762d861e0d1f8a911716fdb6d824da6587de2"
+      ]
     }
   ]
 }
