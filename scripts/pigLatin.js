@@ -35,32 +35,53 @@ const words = inputString.split(' ');
 const vowels = ['a', 'e', 'i', 'o', 'u'];
 const wordsTranslated = [];
 
-for (const word of words) {
-    const startsWithAnyCapital = /^\p{Lu}/u.test(word);
-    const firstLetter = word[0]?.toLowerCase();
-    const secondLetter = word[1]?.toLowerCase();
+for (word of words) {
+    let firstLetterPosition = '';
+    let lastLetterPosition = '';
+    for (i = 0; i < word.length; i++) {
+        if (/\p{L}/u.test(word[i])) {
+            firstLetterPosition = i;
+            break;
+        }
+    }
+    if (firstLetterPosition === '') {
+        wordsTranslated.push(word);
+        continue;
+    }
+    for (i = word.length-1; i >= 0; i--) {
+        if (/\p{L}/u.test(word[i])) {
+            lastLetterPosition = i;
+            break;
+        }
+    }
+    let partBefore = word.slice(0,firstLetterPosition);
+    let partLetters = word.slice(firstLetterPosition, lastLetterPosition+1);
+    let partAfter = word.slice(lastLetterPosition+1, word.length);
+    const startsWithAnyCapital = /^\p{Lu}/u.test(partLetters);
+    const firstLetter = partLetters[0]?.toLowerCase();
+    const secondLetter = partLetters[1]?.toLowerCase();
     let translatedWord = '';
     if (vowels.includes(firstLetter)) {
-        translatedWord = word+'way';
+        translatedWord = partLetters+'way';
         if (startsWithAnyCapital) {            
             translatedWord = translatedWord.toLowerCase();
             translatedWord = translatedWord.charAt(0).toUpperCase()+translatedWord.slice(1);
         };
-        wordsTranslated.push(translatedWord);
+        wordsTranslated.push(partBefore + translatedWord + partAfter);
     } else if (vowels.includes(secondLetter)) {
-        translatedWord = word.slice(1)+word[0]+'ay';
+        translatedWord = partLetters.slice(1)+partLetters[0]+'ay';
         if (startsWithAnyCapital) {
             translatedWord = translatedWord.toLowerCase();
             translatedWord = translatedWord.charAt(0).toUpperCase()+translatedWord.slice(1);
         };
-        wordsTranslated.push(translatedWord);
+        wordsTranslated.push(partBefore + translatedWord + partAfter);
     } else {
-        translatedWord = word.slice(2)+word[0]+word[1]+'ay';
+        translatedWord = partLetters.slice(2)+partLetters[0]+partLetters[1]+'ay';
         if (startsWithAnyCapital) {
             translatedWord = translatedWord.toLowerCase();
             translatedWord = translatedWord.charAt(0).toUpperCase()+translatedWord.slice(1);
         };
-        wordsTranslated.push(translatedWord);
+        wordsTranslated.push(partBefore + translatedWord + partAfter);
     }
 } 
 
