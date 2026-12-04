@@ -18,3 +18,59 @@
 // FR011 — Pass non-letter characters through unchanged.
 // Spaces, punctuation and numbers in the input should appear in the output
 // exactly as given, never shifted.
+
+const inputArray = process.argv.slice(2);
+const inputShift = inputArray.slice(-1);
+const inputPhrase = inputArray.slice(0, -1);
+
+// console.log(inputArray);
+// console.log(inputShift);
+// console.log(inputPhrase);
+
+const phrase = inputPhrase.join(' ');
+// console.log(phrase);
+const shift = inputShift * 1;
+// console.log(shift);
+
+const alphabet = 'abcdefghijklmnopqrstuvwxyz'.split('');
+// console.log(alphabet);
+
+const phraseArray = phrase.split('');
+// console.log(phraseArray);
+
+const newPhraseArray = [];
+
+for (character of phraseArray) {
+    const isCapitalLetter = /\p{Lu}/u.test(character);
+    // console.log(character);
+    // console.log(isCapitalLetter);
+    let position = alphabet.indexOf(character.toLowerCase());
+    // console.log(position);
+    if (position === -1) {
+        newPhraseArray.push(character);
+        continue;
+    } else if (position + shift % 26 > 25) {
+        // console.log('position:', position);
+        // console.log('shift:', shift);
+        // console.log('shift % 26:', shift % 26);
+        // console.log('position + shift % 26:', position + shift % 26);
+        position = position - 26;
+        // console.log('updated position:', position);
+    } else if (position + shift % 26 < 0){
+        // console.log('position:', position);
+        // console.log('shift:', shift);
+        // console.log('shift % 26:', shift % 26);
+        // console.log('position + shift % 26:', position + shift % 26);
+        position = position + 26;
+        // console.log('updated position:', position);
+    }
+    if (isCapitalLetter) {
+        // console.log('isCapitalLetter: true AND Letter:', alphabet[position + shift % 26].toUpperCase())
+        newPhraseArray.push(alphabet[position + shift % 26].toUpperCase());
+    } else {
+        // console.log('isCapitalLetter: false AND Letter:', alphabet[position + shift % 26])
+        newPhraseArray.push(alphabet[position + shift % 26]);
+    }
+}
+
+console.log(newPhraseArray.join(''));
