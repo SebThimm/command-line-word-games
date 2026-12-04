@@ -23,6 +23,20 @@ const inputArray = process.argv.slice(2);
 const inputShift = inputArray.slice(-1);
 const inputPhrase = inputArray.slice(0, -1);
 
+// console.log(String(inputShift[0]*1));
+
+if (inputArray.length < 2) {
+    console.error('Error: Not enough arguments provided!')
+    console.log('Usage: node scripts/caesarCipher.js "<phrase to encrypt>" "<shift value as whole number>"');
+    console.log('Example: node scripts/caesarCipher.js "Hello World!" 3');
+    process.exit(1);
+} else if (Number.isInteger(inputShift * 1) === false || String(inputShift[0]*1) !== inputShift[0]) {
+    console.error('Error: Shift value must be a whole number (e.g. 3 or -5)!')
+    console.log('Usage: node scripts/caesarCipher.js "<phrase to encrypt>" "<shift value as whole number>"');
+    console.log('Example: node scripts/caesarCipher.js "Hello World!" 3');
+    process.exit(1);
+}
+
 // console.log(inputArray);
 // console.log(inputShift);
 // console.log(inputPhrase);
