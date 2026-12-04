@@ -15,12 +15,30 @@
 // If no move is given, or it isn't one of rock, paper or scissors, print a
 // usage message instead of letting the program crash or silently guess.
 
-const moves = ['rock', 'paper', 'scissors'];
+const validMoves = ['rock', 'paper', 'scissors'];
 const randomChoice = Math.floor(Math.random()*3);
-const computerMove = moves[randomChoice];
+const computerMove = validMoves[randomChoice];
 
 const inputArray = process.argv.slice(2);
-const humanMove = inputArray[0].toLowerCase();
+
+if (inputArray.length === 0) {
+    console.error('Not enough arguments provided!');
+    console.log('Usage: node scripts/rockPaperScissors.js "<rock|paper|scissors>"');
+    console.log('Example: node scripts/rockPaperScissors.js "rock"');
+    process.exit(1);
+} else if (inputArray.length > 1) {
+    console.error('Too many arguments provided!');
+    console.log('Usage: node scripts/rockPaperScissors.js "<rock|paper|scissors>"');
+    console.log('Example: node scripts/rockPaperScissors.js "paper"');
+    process.exit(1);
+} else if (!validMoves.includes(inputArray[0].trim().toLowerCase())){
+    console.error('Wrong argument provided! Choose either "rock", "paper", or "scissors".');
+    console.log('Usage: node scripts/rockPaperScissors.js "<rock|paper|scissors>"');
+    console.log('Example: node scripts/rockPaperScissors.js "scissors"');
+    process.exit(1);
+};
+
+const humanMove = inputArray[0].trim().toLowerCase();
 
 let winner = '';
 let message = '';
