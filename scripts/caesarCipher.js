@@ -54,7 +54,7 @@ const phraseArray = phrase.split('');
 
 const newPhraseArray = [];
 
-for (character of phraseArray) {
+for (const character of phraseArray) {
     const isCapitalLetter = /\p{Lu}/u.test(character);
     // console.log(character);
     // console.log(isCapitalLetter);
